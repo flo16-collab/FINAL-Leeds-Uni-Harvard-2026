@@ -52,7 +52,7 @@
   </macro>
   <macro name="access">
     <choose>
-      <if variable="URL">
+      <if variable="accessed">
         <group prefix=" [" suffix="]. ">
           <text term="accessed" text-case="capitalize-first" suffix=" "/>
           <date variable="accessed">
@@ -61,18 +61,14 @@
             <date-part name="year"/>
           </date>
         </group>
+      </if>
+    </choose>
+    <choose>
+      <if variable="URL">
         <text value="Available from:" suffix=" "/>
         <text variable="URL"/>
       </if>
       <else-if variable="DOI">
-        <group prefix=" [" suffix="]. ">
-          <text term="accessed" text-case="capitalize-first" suffix=" "/>
-          <date variable="accessed">
-            <date-part name="day" suffix=" "/>
-            <date-part name="month" form="long" suffix=" "/>
-            <date-part name="year"/>
-          </date>
-        </group>
         <text value="Available from: https://doi.org/"/>
         <text variable="DOI"/>
       </else-if>
